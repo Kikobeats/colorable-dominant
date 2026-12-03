@@ -138,7 +138,9 @@ module.exports = (colors, opts) => {
 
   const backgroundColor = getMostDominantPrimaryColor(canonicalColors, WCAGCompliantColorPairs)
 
-  if (!exists(backgroundColor) && opts.readableFallback) return readableTheme(palette[0])
+  if (!exists(backgroundColor) && opts.readableFallback && exists(palette)) {
+    return readableTheme(palette[0])
+  }
 
   // prettier-ignore
   let [color, alternativeColor, accentColor] = WCAGCompliantColorPairs[backgroundColor]

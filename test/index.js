@@ -91,6 +91,14 @@ describe('colorable-dominant', () => {
     should(colorableDominant(colors, { readableFallback: true })).be.eql(colorableDominant(colors))
   })
 
+  it('readableFallback on an empty palette leaves every value null', () => {
+    should(colorableDominant([], { readableFallback: true })).be.eql({
+      backgroundColor: null,
+      color: null,
+      alternativeColor: null
+    })
+  })
+
   it('list of colors', () => {
     const predominantColors = [
       '#ef4a2a',

@@ -74,7 +74,7 @@ Default: `false`
 
 What to return when no pair of colors is above `threshold`, such as a palette with a single color.
 
-By default every value is `null`. When it is `true`, the most dominant color is the `backgroundColor`, and `color` and `alternativeColor` are black or white, whichever contrasts more with it.
+By default every value is `null`. When it is `true`, the most dominant color is the `backgroundColor`, and `color` and `alternativeColor` are black or white, whichever contrasts more with it. An empty palette has no color to use, so every value stays `null`.
 
 ```js
 colorableDominant(['#FF0000'], { readableFallback: true })
