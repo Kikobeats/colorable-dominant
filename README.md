@@ -67,6 +67,20 @@ The minimum [WCAG contrast ratio](https://www.w3.org/TR/WCAG20/#visual-audio-con
 
 Combinations whose contrast is not above this value are discarded.
 
+##### readableFallback
+
+Type: `boolean`<br>
+Default: `false`
+
+What to return when no pair of colors is above `threshold`, such as a palette with a single color.
+
+By default every value is `null`. When it is `true`, the most dominant color is the `backgroundColor`, and `color` and `alternativeColor` are black or white, whichever contrasts more with it.
+
+```js
+colorableDominant(['#FF0000'], { readableFallback: true })
+// => { backgroundColor: '#FF0000', color: '#000000', alternativeColor: '#000000' }
+```
+
 ## Related
 
 - [splashy](https://github.com/microlinkhq/splashy) – Given an image, extract predominant & palette colors.
