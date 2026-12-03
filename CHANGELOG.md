@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 1.2.0 (2026-12-03)
+
+
+### Features
+
+* readableFallback for a palette with no contrasting pair ([#32](https://github.com/kikobeats/colorable-dominant/issues/32)) ([0d69623](https://github.com/kikobeats/colorable-dominant/commit/0d69623bff2a0dc2133e5d0c869eff6127aacbf9))
+
 ### 1.1.21 (2026-10-28)
 
 ### 1.1.20 (2026-10-28)
