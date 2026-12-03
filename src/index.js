@@ -17,7 +17,19 @@ const MINIMUM_CONTRAST_RATIO = 4.5
 
 const DEFAULT = {
   threshold: THRESHOLD_CONTRAST_RATIO,
-  minContrast: MINIMUM_CONTRAST_RATIO
+  minContrast: MINIMUM_CONTRAST_RATIO,
+  readableFallback: false
+}
+
+const BLACK = parseHex('#000000')
+const WHITE = parseHex('#FFFFFF')
+
+const readableOn = background =>
+  contrastRatio(background, WHITE) >= contrastRatio(background, BLACK) ? WHITE : BLACK
+
+const readableTheme = background => {
+  const text = toHex(readableOn(background))
+  return { backgroundColor: toHex(background), color: text, alternativeColor: text }
 }
 
 const isNil = value => value === null || value === undefined
@@ -125,6 +137,10 @@ module.exports = (colors, opts) => {
   })
 
   const backgroundColor = getMostDominantPrimaryColor(canonicalColors, WCAGCompliantColorPairs)
+
+  if (!exists(backgroundColor) && opts.readableFallback && exists(palette)) {
+    return readableTheme(palette[0])
+  }
 
   // prettier-ignore
   let [color, alternativeColor, accentColor] = WCAGCompliantColorPairs[backgroundColor]

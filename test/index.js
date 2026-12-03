@@ -64,6 +64,41 @@ describe('colorable-dominant', () => {
     })
   })
 
+  it('a single color gets black or white text with readableFallback', () => {
+    should(colorableDominant(['#FF0000'], { readableFallback: true })).be.eql({
+      backgroundColor: '#FF0000',
+      color: '#000000',
+      alternativeColor: '#000000'
+    })
+    should(colorableDominant(['#000080'], { readableFallback: true })).be.eql({
+      backgroundColor: '#000080',
+      color: '#FFFFFF',
+      alternativeColor: '#FFFFFF'
+    })
+  })
+
+  it('a palette with no pair above the threshold falls back to its most dominant color', () => {
+    const options = { threshold: 21, minContrast: 21, readableFallback: true }
+    should(colorableDominant(['#FFFFFF', '#000000'], options)).be.eql({
+      backgroundColor: '#FFFFFF',
+      color: '#000000',
+      alternativeColor: '#000000'
+    })
+  })
+
+  it('readableFallback leaves a palette that has pairs alone', () => {
+    const colors = ['#ef4a2a', '#3c1020', '#4f3848', '#85302b']
+    should(colorableDominant(colors, { readableFallback: true })).be.eql(colorableDominant(colors))
+  })
+
+  it('readableFallback on an empty palette leaves every value null', () => {
+    should(colorableDominant([], { readableFallback: true })).be.eql({
+      backgroundColor: null,
+      color: null,
+      alternativeColor: null
+    })
+  })
+
   it('list of colors', () => {
     const predominantColors = [
       '#ef4a2a',
